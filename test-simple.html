@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品多角度图片生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-4xl mx-auto bg-white rounded-lg shadow p-6">
+        <h1 class="text-2xl font-bold mb-4 text-blue-600">商品多角度图片生成器</h1>
+        <p class="text-gray-600 mb-4">上传一张商品图片，生成多角度视图</p>
+        <div id="dropZone" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500">
+            <input type="file" id="fileInput" class="hidden" accept="image/*">
+            <i class="fa fa-cloud-upload text-4xl text-gray-400 mb-2"></i>
+            <p class="text-gray-500">点击或拖拽图片到这里</p>
+            <button id="uploadBtn" class="mt-4 bg-blue-500 text-white px-4 py-2 rounded">选择图片</button>
+        </div>
+        <div id="preview" class="hidden mt-4">
+            <img id="previewImg" class="max-w-full rounded shadow">
+            <div class="mt-4 flex gap-2">
+                <button id="genBtn" class="bg-green-500 text-white px-4 py-2 rounded">生成多角度</button>
+            </div>
+        </div>
+        <div id="result" class="hidden mt-4 grid grid-cols-3 gap-4"></div>
+    </div>
+    <script>
+    const fileInput = document.getElementById('fileInput');
+    const dropZone = document.getElementById('dropZone');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const preview = document.getElementById('preview');
+    const previewImg = document.getElementById('previewImg');
+    const genBtn = document.getElementById('genBtn');
+    const result = document.getElementById('result');
+    let imgData = null;
+
+    uploadBtn.onclick = () => fileInput.click();
+    dropZone.onclick = () => fileInput.click();
+
+    fileInput.onchange = (e) => {
+        if (e.target.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                imgData = ev.target.result;
+                previewImg.src = imgData;
+                preview.classList.remove('hidden');
+                dropZone.classList.add('hidden');
+            };
+            reader.readAsDataURL(e.target.files[0]);
+        }
+    };
+
+    genBtn.onclick = async () => {
+        result.innerHTML = '';
+        result.classList.remove('hidden');
+        const angles = ['front', 'back', 'left', 'right', 'top'];
+        const names = {front:'正面',back:'背面',left:'左侧',right:'右侧',top:'顶部'};
+        for (const a of angles) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            img.src = imgData;
+            await new Promise(r => img.onload = r);
+            canvas.width = img.width;
+            canvas.height = img.height;
+            ctx.drawImage(img,0,0);
+            if (a==='back') {ctx.translate(img.width,0);ctx.scale(-1,1);ctx.drawImage(img,0,0);}
+            if (a==='left') {ctx.translate(img.width/2,img.height/2);ctx.rotate(-0.5);ctx.scale(0.8,1);ctx.drawImage(img,-img.width/2,-img.height/2);}
+            if (a==='right') {ctx.translate(img.width/2,img.height/2);ctx.rotate(0.5);ctx.scale(0.8,1);ctx.drawImage(img,-img.width/2,-img.height/2);}
+            if (a==='top') {ctx.translate(img.width/2,img.height/2);ctx.scale(1,0.6);ctx.drawImage(img,-img.width/2,-img.height/2);}
+            const div = document.createElement('div');
+            div.innerHTML = '<img src="'+canvas.toDataURL()+'" class="w-full rounded shadow"><p class="text-center mt-2">'+names[a]+'</p>';
+            result.appendChild(div);
+        }
+    };
+    </script>
+</body>
+</html>

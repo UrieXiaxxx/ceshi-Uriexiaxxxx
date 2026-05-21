@@ -1,0 +1,8 @@
+{
+  "name": "北京",
+  "network_type": "walk",
+  "nodes": 6983,
+  "edges": 20008,
+  "timestamp": "20260514_151629",
+  "filepath": "road_networks\\北京_walk_20260514_151629.pkl"
+}

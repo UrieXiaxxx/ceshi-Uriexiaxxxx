@@ -1,0 +1,140 @@
+// 全局样式
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
+  background-color: #f5f7fa;
+}
+
+// 登录页面样式
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+  .login-box {
+    width: 400px;
+    padding: 40px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+    .title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 30px;
+    }
+  }
+}
+
+// 布局样式
+.layout-container {
+  height: 100vh;
+
+  .sidebar {
+    background: #304156;
+
+    .logo {
+      height: 60px;
+      line-height: 60px;
+      text-align: center;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+      border-bottom: 1px solid #3a4a5b;
+    }
+
+    .el-menu {
+      border: none;
+    }
+  }
+
+  .main-container {
+    display: flex;
+    flex-direction: column;
+
+    .header {
+      height: 60px;
+      background: #fff;
+      border-bottom: 1px solid #e6e6e6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+
+      .left {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      .right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      overflow: auto;
+    }
+  }
+}
+
+// 表格操作栏
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  .left {
+    display: flex;
+    gap: 10px;
+  }
+
+  .right {
+    display: flex;
+    gap: 10px;
+  }
+}
+
+// 卡片样式
+.page-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+// 统计卡片
+.stat-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+
+  .value {
+    font-size: 32px;
+    font-weight: 600;
+    color: #409eff;
+  }
+
+  .label {
+    font-size: 14px;
+    color: #999;
+    margin-top: 8px;
+  }
+}

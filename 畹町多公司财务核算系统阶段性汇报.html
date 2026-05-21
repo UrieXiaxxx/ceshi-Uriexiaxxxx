@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>畹町多公司财务核算系统 - 阶段性汇报</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        .header-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .header-info span {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #10b981;
+            color: #fff;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #1e3c72;
+            border-bottom: 3px solid #1e3c72;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .pain-points {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .pain-points h4 {
+            color: #92400e;
+            margin-bottom: 15px;
+        }
+        .pain-points ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .pain-points li {
+            padding: 8px 0;
+            color: #78350f;
+            position: relative;
+            padding-left: 20px;
+        }
+        .pain-points li:before {
+            content: "⚠";
+            position: absolute;
+            left: 0;
+        }
+        .goals {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .goals h4 {
+            color: #065f46;
+            margin-bottom: 15px;
+        }
+        .goals ul {
+            list-style: none;
+        }
+        .goals li {
+            padding: 8px 0;
+            color: #047857;
+            position: relative;
+            padding-left: 20px;
+        }
+        .goals li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        .milestone-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .milestone-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #bae6fd;
+        }
+        .milestone-card h4 {
+            color: #0369a1;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            border-radius: 4px;
+            width: 100%;
+        }
+        .milestone-card .progress-text {
+            color: #10b981;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th {
+            background: #1e3c72;
+            color: #fff;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        tr:hover {
+            background: #f9fafb;
+        }
+        .status-complete {
+            color: #10b981;
+            font-weight: bold;
+        }
+        .status-pending {
+            color: #f59e0b;
+        }
+        .status-verify {
+            color: #6366f1;
+        }
+        .task-table th {
+            background: #4f46e5;
+        }
+        .risk-section {
+            margin-top: 30px;
+        }
+        .risk-high {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .risk-high h4 {
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+        .risk-medium {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .risk-medium h4 {
+            color: #d97706;
+            margin-bottom: 15px;
+        }
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .value-card {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #a7f3d0;
+        }
+        .value-card h4 {
+            color: #059669;
+            margin-bottom: 15px;
+        }
+        .value-card p {
+            color: #047857;
+            font-size: 14px;
+        }
+        .efficiency-table th {
+            background: #059669;
+        }
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .timeline-date {
+            background: #1e3c72;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            min-width: 120px;
+            text-align: center;
+        }
+        .timeline-content {
+            margin-left: 20px;
+            padding: 15px 20px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            flex: 1;
+        }
+        .footer {
+            background: #1e3c72;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .recommendation {
+            background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            border: 1px solid #c4b5fd;
+        }
+        .recommendation h4 {
+            color: #7c3aed;
+            margin-bottom: 15px;
+        }
+        .recommendation p {
+            color: #5b21b6;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        @media (max-width: 768px) {
+            .milestone-grid, .value-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>畹町多公司财务核算系统</h1>
+            <p style="font-size: 18px; margin-bottom: 20px;">阶段性汇报</p>
+            <div class="header-info">
+                <span>汇报人：夏清宇</span>
+                <span>汇报日期：2026年5月13日</span>
+                <span>项目周期：2026.04.01 - 持续迭代</span>
+                <span>当前状态：🟢 正常推进（第二阶段进行中）</span>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- 一、专项背景与核心目标 -->
+            <div class="section">
+                <h2 class="section-title">一、专项背景与核心目标</h2>
+
+                <div class="pain-points">
+                    <h4>业务痛点</h4>
+                    <ul>
+                        <li><strong>商品所有权归属不清：</strong>统配模式下，门店销售的商品无法追溯到是哪家采购公司采购的</li>
+                        <li><strong>内部交易缺乏系统支撑：</strong>采购公司与门店之间的结算依赖手工计算，效率低、易出错</li>
+                        <li><strong>多种业务模式无法区分：</strong>普通门店、不产生销售门店、以销定采门店三种类型混合处理，核算口径不统一</li>
+                    </ul>
+                </div>
+
+                <div class="goals">
+                    <h4>核心目标</h4>
+                    <ul>
+                        <li>构建采购数据监控系统，实现采购、销售、库存三张核心报表</li>
+                        <li>基于优先级出库法+成本加成法，实现采购公司到门店的内部交易自动核算</li>
+                        <li>支持统配/直配双模式和三种门店类型的差异化处理</li>
+                        <li>实现采购公司和门店的库存余额管理</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 二、核心工作进展 -->
+            <div class="section">
+                <h2 class="section-title">二、核心工作进展</h2>
+
+                <h3 style="color: #1e3c72; margin-bottom: 20px;">1. 已完成里程碑 (100%)</h3>
+
+                <!-- 三张核心报表 -->
+                <div class="milestone-grid">
+                    <div class="milestone-card">
+                        <h4>📊 三张核心报表</h4>
+                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                        <span class="progress-text">100%</span>
+                        <p style="margin-top: 10px; font-size: 13px; color: #64748b;">
+                            采购主体采购表、采购主体-门店销售表、采购主体库存余额表
+                        </p>
+                    </div>
+                    <div class="milestone-card">
+                        <h4>⚙️ 配置模块</h4>
+                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                        <span class="progress-text">100%</span>
+                        <p style="margin-top: 10px; font-size: 13px; color: #64748b;">
+                            不产生销售门店配置、门店加成比例配置、数据同步管理
+                        </p>
+                    </div>
+                    <div class="milestone-card">
+                        <h4>🔄 数据同步服务</h4>
+                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                        <span class="progress-text">100%</span>
+                        <p style="margin-top: 10px; font-size: 13px; color: #64748b;">
+                            E3销售同步、装箱单同步、商品成本同步等六大服务已部署
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 报表详情表 -->
+                <h4 style="color: #4f46e5; margin-bottom: 15px;">三张核心报表详情</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>报表名称</th>
+                                <th>后端接口</th>
+                                <th>前端页面</th>
+                                <th>功能说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>采购主体采购表</td>
+                                <td>ReportController.purchasePage</td>
+                                <td>purchase.vue</td>
+                                <td>按采购公司×月份×采购模式×大类展示采购数量、含税金额、不含税金额，支持多维度筛选</td>
+                            </tr>
+                            <tr>
+                                <td>采购主体-门店销售表</td>
+                                <td>ReportController.salesPage</td>
+                                <td>sales.vue</td>
+                                <td>按采购公司×门店×月份展示调拨/销售数据，含已加成金额，支持按采购模式和门店类型筛选</td>
+                            </tr>
+                            <tr>
+                                <td>采购主体库存余额表</td>
+                                <td>ReportController.inventoryBalancePage</td>
+                                <td>inventoryBalance.vue</td>
+                                <td>按库存主体类型×月份×大类展示期初/入库/出库/期末的数量和金额，期初+入库-出库=期末</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 配置模块详情表 -->
+                <h4 style="color: #4f46e5; margin-bottom: 15px;">配置模块详情</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>模块名称</th>
+                                <th>后端</th>
+                                <th>前端</th>
+                                <th>功能说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>不产生销售门店配置</td>
+                                <td>NoSalesStoreConfigController + 实体</td>
+                                <td>noSalesStore.vue</td>
+                                <td>按月份+门店维度维护，配置后该门店当月库存不扣减、交易不生成，支持新增、删除、查询</td>
+                            </tr>
+                            <tr>
+                                <td>门店加成比例配置</td>
+                                <td>StoreMarkupConfigController + 实体</td>
+                                <td>storeMarkup.vue</td>
+                                <td>按门店+月份维度维护加成比例，支持增删改查，含校验规则（必填、正数、同月同门店唯一）</td>
+                            </tr>
+                            <tr>
+                                <td>数据同步管理</td>
+                                <td>SyncController</td>
+                                <td>syncManage.vue</td>
+                                <td>数据同步状态监控，支持查看各同步服务的执行状态和手动触发同步</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- 数据同步服务详情表 -->
+                <h4 style="color: #4f46e5; margin-bottom: 15px;">数据同步服务详情</h4>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>服务名称</th>
+                                <th>代码量</th>
+                                <th>功能说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>E3销售数据同步</td>
+                                <td>E3SaleSyncService.java (37KB)</td>
+                                <td>门店实际销售数据自动同步，支撑月末以销定采结算</td>
+                            </tr>
+                            <tr>
+                                <td>装箱单数据同步</td>
+                                <td>VoucherContainerSyncService.java (85KB)</td>
+                                <td>装箱单增量同步，支撑调拨数据完整性和一致性</td>
+                            </tr>
+                            <tr>
+                                <td>单据明细同步</td>
+                                <td>VoucherDetailSyncService.java</td>
+                                <td>单据明细数据同步，提供底层业务数据支撑</td>
+                            </tr>
+                            <tr>
+                                <td>商品成本同步</td>
+                                <td>GoodsCostSyncService.java</td>
+                                <td>商品成本数据同步，为加权平均成本计算提供基础</td>
+                            </tr>
+                            <tr>
+                                <td>门店仓库同步</td>
+                                <td>StoreWarehouseSyncService.java</td>
+                                <td>门店和仓库基础数据同步，确保主数据一致</td>
+                            </tr>
+                            <tr>
+                                <td>统一数据源服务</td>
+                                <td>UnifiedDataSourceService.java</td>
+                                <td>MySQL + SQL Server双数据源支持，实现跨数据库查询</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="background: #dbeafe; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                    <p style="color: #1e40af; font-size: 14px;">
+                        <strong>技术架构成果：</strong>自动化定时任务已部署，每天22:40自动执行数据同步；Jar包约54MB，部署运行正常；双数据源架构确保实时性和一致性
+                    </p>
+                </div>
+
+                <!-- 2. 进行中任务 -->
+                <h3 style="color: #f59e0b; margin-top: 30px; margin-bottom: 20px;">2. 进行中任务</h3>
+                <div class="table-container">
+                    <table class="task-table">
+                        <thead>
+                            <tr>
+                                <th>任务名称</th>
+                                <th>当前进度</th>
+                                <th>预计完成</th>
+                                <th>状态说明</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>采购公司优先级配置</td>
+                                <td class="status-pending">0%</td>
+                                <td>2026.05.20</td>
+                                <td>设计方案已确认，需新增PurchaseCompany实体和优先级配置页面，支撑统配出库的商品所有权判定</td>
+                            </tr>
+                            <tr>
+                                <td>以销定采门店配置</td>
+                                <td class="status-pending">0%</td>
+                                <td>2026.05.25</td>
+                                <td>需新增SalesBasedStore实体和配置页面，支持月末按实销结算模式</td>
+                            </tr>
+                            <tr>
+                                <td>加权平均成本计算验证</td>
+                                <td class="status-verify">待验证</td>
+                                <td>2026.05.20</td>
+                                <td>ReportService代码量较大(52KB)，需与财务人员比对成本计算结果，确认逻辑是否符合设计</td>
+                            </tr>
+                            <tr>
+                                <td>月末结算机制</td>
+                                <td class="status-pending">0%</td>
+                                <td>2026.05.30</td>
+                                <td>以销定采门店的月末按实销结算流程，需在配置和数据对接完成后启动</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 三、专项成果与业务价值 -->
+            <div class="section">
+                <h2 class="section-title">三、专项成果与业务价值</h2>
+
+                <div class="value-grid">
+                    <div class="value-card">
+                        <h4>📈 数据能力价值</h4>
+                        <p>数据全链路贯通：统配采购、直配订单、调拨数据、销售数据、商品成本、门店仓库六大类数据源均已打通，双数据源架构（MySQL + SQL Server）确保跨系统数据实时同步</p>
+                        <p style="margin-top: 10px;">同步全自动化：每天22:40定时自动执行数据同步，无需人工干预，消除手工导出和导入环节</p>
+                    </div>
+                    <div class="value-card">
+                        <h4>💰 市场对标</h4>
+                        <p>具备多公司财务核算能力的定制化系统，市场公允价格区间为50万-100万元，自主研发可节省该笔采购费用</p>
+                        <p style="margin-top: 10px;">参考案例：青岛交通控股集团财务核算系统99万元；数商云财务分析系统（高级版）30-80万元</p>
+                    </div>
+                </div>
+
+                <!-- 工作量降低估算表 -->
+                <h4 style="color: #059669; margin-bottom: 15px;">工作量降低预估</h4>
+                <div class="table-container">
+                    <table class="efficiency-table">
+                        <thead>
+                            <tr>
+                                <th>环节</th>
+                                <th>当前模式</th>
+                                <th>系统上线后</th>
+                                <th>降低幅度</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>月度结算（手工匹配采购批次+制单）</td>
+                                <td>5-7天/月</td>
+                                <td>1-2天/月</td>
+                                <td style="color: #10b981; font-weight: bold;">约70%</td>
+                            </tr>
+                            <tr>
+                                <td>内部对账（手工报表比对）</td>
+                                <td>3-5天/月</td>
+                                <td>0.5天/月</td>
+                                <td style="color: #10b981; font-weight: bold;">约85%</td>
+                            </tr>
+                            <tr>
+                                <td>合计</td>
+                                <td>8-12天/月</td>
+                                <td>1.5-2.5天/月</td>
+                                <td style="color: #10b981; font-weight: bold;">约75%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="background: #d1fae5; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                    <p style="color: #065f46; font-size: 14px;">
+                        <strong>预计释放的人力年化可节省15万-25万元</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- 四、当前卡点与风险暴漏 -->
+            <div class="section">
+                <h2 class="section-title">四、当前卡点与风险暴露</h2>
+
+                <div class="risk-section">
+                    <div class="risk-high">
+                        <h4>🔴 高风险</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead style="background: #dc2626;">
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>风险项</th>
+                                        <th>具体表现</th>
+                                        <th>影响评估</th>
+                                        <th>建议措施</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>R1</td>
+                                        <td>以销定采月末结算未实现</td>
+                                        <td>代码中未发现以销定采门店配置实体和月末结算逻辑</td>
+                                        <td>以销定采场景无法支持，影响特定门店业务</td>
+                                        <td>尽快确认月末销售数据对接方式，启动开发</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="risk-medium">
+                        <h4>🟡 中风险</h4>
+                        <div class="table-container">
+                            <table>
+                                <thead style="background: #d97706;">
+                                    <tr>
+                                        <th>序号</th>
+                                        <th>风险项</th>
+                                        <th>具体表现</th>
+                                        <th>影响评估</th>
+                                        <th>建议措施</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>R2</td>
+                                        <td>采购公司优先级配置缺失</td>
+                                        <td>代码中未发现PurchaseCompany优先级相关实体和配置页面</td>
+                                        <td>统配出库时无法按优先级扣减库存，商品所有权判定规则无法执行</td>
+                                        <td>本周启动开发，优先交付</td>
+                                    </tr>
+                                    <tr>
+                                        <td>R3</td>
+                                        <td>加权平均成本计算待验证</td>
+                                        <td>ReportService代码量较大(52KB)，成本计算逻辑复杂，尚未与财务确认</td>
+                                        <td>若存在偏差，将影响出库成本准确性和内部交易金额</td>
+                                        <td>本周安排财务人员进行结果比对</td>
+                                    </tr>
+                                    <tr>
+                                        <td>R4</td>
+                                        <td>不产生销售门店库存堆积</td>
+                                        <td>配置功能已完成，但缺少超期预警机制</td>
+                                        <td>长期不销售门店库存可能持续堆积，存在库存跌价和审计风险</td>
+                                        <td>第三阶段补充超期预警功能</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 五、下一步计划与所需支持 -->
+            <div class="section">
+                <h2 class="section-title">五、下一步计划与所需支持</h2>
+
+                <h3 style="color: #1e3c72; margin-bottom: 20px;">1. 近期行动计划</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2026.05.15</div>
+                        <div class="timeline-content">完成采购公司优先级配置开发 — 新增PurchaseCompany实体、优先级配置页面，支撑统配出库的商品归属判定</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2026.05.18</div>
+                        <div class="timeline-content">验证加权平均成本计算逻辑 — 与财务人员比对计算结果，确认是否符合设计方案</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2026.05.20</div>
+                        <div class="timeline-content">启动以销定采门店配置开发 — 新增SalesBasedStore实体、配置页面</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2026.05.25</div>
+                        <div class="timeline-content">设计月末结算机制 — 确定以销定采门店月末按实销结算的完整流程和异常处理规则</div>
+                    </div>
+                </div>
+
+                <h3 style="color: #1e3c72; margin: 30px 0 20px 0;">2. 需协调与决策事项</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>序号</th>
+                                <th>事项</th>
+                                <th>说明</th>
+                                <th>期望时间</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>以销定采销售数据对接</td>
+                                <td>确认月末销售数据来源系统及API接口方式，支撑月末结算功能开发</td>
+                                <td>第二阶段开发前</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>加权成本计算验证</td>
+                                <td>财务安排1名资深会计参与成本计算结果比对，确认算法符合财务预期</td>
+                                <td>本周内</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>测试数据准备</td>
+                                <td>提供2026年1-4月完整采购、调拨、销售测试数据，用于验证三张报表计算准确性</td>
+                                <td>测试启动前</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>成本计算边界确认</td>
+                                <td>确认新商品首次入库初始化、库存清零后再入库、退货入库等特殊场景的成本处理方式</td>
+                                <td>本月内</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 报告结论 -->
+            <div class="recommendation">
+                <h4>📋 报告结论</h4>
+                <p>系统三张核心报表和两个配置模块已上线运行，数据同步服务稳定。当前缺失采购公司优先级配置和以销定采门店配置两个关键模块，建议优先完成采购公司优先级配置以支撑统配出库的商品所有权判定规则，同时尽快确认以销定采月末销售数据对接方式。</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>生成时间：2026年5月13日 | 下次汇报节点：采购公司优先级配置开发完成，加权成本验证完成</p>
+        </div>
+    </div>
+</body>
+</html>

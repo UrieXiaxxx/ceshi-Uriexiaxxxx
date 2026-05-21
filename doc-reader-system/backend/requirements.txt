@@ -1,0 +1,43 @@
+# Web框架
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.20
+
+# 数据库
+sqlalchemy==2.0.36
+alembic==1.14.0
+
+# 认证安全
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dateutil==2.9.0
+
+# 文件处理
+python-pptx==1.0.2
+python-docx==1.1.2
+PyPDF2==3.0.1
+cryptography==44.0.0
+
+# HTTP客户端
+httpx==0.28.1
+
+# 企微集成
+pycryptodome==3.21.0
+
+# 统计导出
+openpyxl==3.1.5
+
+# 配置
+python-dotenv==1.0.1
+pydantic-settings==2.7.0
+
+# 日志
+loguru==0.7.3
+
+# 定时任务
+apscheduler==3.11.0
+
+# 测试
+pytest==8.3.4
+pytest-asyncio==0.25.0
+httpx==0.28.1

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品多角度图片生成器 - 国内免费方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .tool-card { transition: all 0.3s ease; }
+        .tool-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .free-badge { background: linear-gradient(135deg, #10b981, #059669); }
+        .china-badge { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-white">
+    <!-- 导航 -->
+    <nav class="bg-slate-800/70 backdrop-blur border-b border-slate-700 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-cube text-purple-400 text-2xl"></i>
+                <h1 class="text-xl font-bold">商品多角度图片生成器</h1>
+                <span class="china-badge text-xs px-2 py-1 rounded-full text-white">国内可用</span>
+            </div>
+            <div class="flex gap-3">
+                <span class="free-badge text-xs px-2 py-1 rounded-full text-white flex items-center gap-1">
+                    <i class="fas fa-gift"></i> 免费方案
+                </span>
+                <button id="helpBtn" class="bg-slate-700 hover:bg-slate-600 px-3 py-1 rounded text-sm transition">
+                    <i class="fas fa-question-circle mr-1"></i>使用教程
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <!-- 提示信息 -->
+        <div class="bg-green-500/20 border border-green-500/50 rounded-xl p-4 mb-8">
+            <p class="text-green-400 flex items-center gap-2">
+                <i class="fas fa-check-circle"></i>
+                <strong>好消息：</strong>以下工具均可在国内直接访问，无需VPN！
+            </p>
+        </div>
+
+        <!-- 主要推荐 -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i class="fas fa-star text-yellow-400"></i>
+                首选推荐（国内平台）
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- liblibAI -->
+                <div class="tool-card bg-slate-800/60 rounded-xl p-6 border border-purple-500/50">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-purple-500 rounded-lg p-3">
+                                <i class="fas fa-palette text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-purple-400">liblibAI 哩布哩布</h3>
+                                <span class="china-badge text-xs px-2 py-0.5 rounded text-white">国内首选</span>
+                            </div>
+                        </div>
+                        <span class="free-badge text-xs px-2 py-1 rounded-full">免费额度</span>
+                    </div>
+                    <p class="text-slate-300 mb-4">
+                        国内最大的 Stable Diffusion 平台，支持多角度生成。
+                        使用 ControlNet + IP-Adapter 技术，可保持商品一致性。
+                    </p>
+                    <div class="flex gap-2 mb-4">
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">无需VPN</span>
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">免费注册</span>
+                        <span class="text-xs bg-purple-900/50 text-purple-300 px-2 py-1 rounded">SD模型丰富</span>
+                    </div>
+
+                    <!-- 使用步骤 -->
+                    <div class="bg-slate-900/50 rounded-lg p-4 mb-4">
+                        <h4 class="font-medium text-purple-300 mb-3">使用方法：</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-start gap-2">
+                                <span class="bg-purple-500 text-white text-xs w-5 h-5 rounded flex items-center justify-center">1</span>
+                                <span class="text-slate-300">注册账号获取免费额度</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="bg-purple-500 text-white text-xs w-5 h-5 rounded flex items-center justify-center">2</span>
+                                <span class="text-slate-300">选择图生图功能，上传商品图片</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="bg-purple-500 text-white text-xs w-5 h-5 rounded flex items-center justify-center">3</span>
+                                <span class="text-slate-300">使用 ControlNet 控制角度，IP-Adapter 保持一致性</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="bg-purple-500 text-white text-xs w-5 h-5 rounded flex items-center justify-center">4</span>
+                                <span class="text-slate-300">批量生成不同角度，下载结果</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <a href="https://www.liblibAI.com/" target="_blank"
+                           class="flex-1 bg-purple-500 hover:bg-purple-600 text-white py-3 rounded-lg text-center font-medium transition">
+                            <i class="fas fa-external-link-alt mr-2"></i>立即使用
+                        </a>
+                        <a href="https://zhuanlan.zhihu.com/p/685261476" target="_blank"
+                           class="bg-slate-700 hover:bg-slate-600 text-white py-3 px-4 rounded-lg text-center transition">
+                            <i class="fas fa-book mr-2"></i>教程
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tiamat -->
+                <div class="tool-card bg-slate-800/60 rounded-xl p-6 border border-blue-500/50">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-blue-500 rounded-lg p-3">
+                                <i class="fas fa-magic text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg text-blue-400">Tiamat 国内镜像</h3>
+                                <span class="china-badge text-xs px-2 py-0.5 rounded text-white">国内可用</span>
+                            </div>
+                        </div>
+                        <span class="free-badge text-xs px-2 py-1 rounded-full">免费试用</span>
+                    </div>
+                    <p class="text-slate-300 mb-4">
+                        国内AI绘画平台，提供多种生成模型。
+                        支持图生图功能，可调整参数生成不同视角。
+                    </p>
+                    <div class="flex gap-2 mb-4">
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">无需VPN</span>
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">简单易用</span>
+                    </div>
+
+                    <div class="bg-slate-900/50 rounded-lg p-4 mb-4">
+                        <h4 class="font-medium text-blue-300 mb-3">使用方法：</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-start gap-2">
+                                <span class="bg-blue-500 text-white text-xs w-5 h-5 rounded flex items-center justify-center">1</span>
+                                <span class="text-slate-300">注册账号登录平台</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="bg-blue-500 text-white text-xs w-5 h-5 rounded flex items-center justify-center">2</span>
+                                <span class="text-slate-300">上传商品图片，选择图生图模式</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="bg-blue-500 text-white text-xs w-5 h-5 rounded flex items-center justify-center">3</span>
+                                <span class="text-slate-300">调整参数描述不同角度</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <span class="bg-blue-500 text-white text-xs w-5 h-5 rounded flex items-center justify-center">4</span>
+                                <span class="text-slate-300">生成并下载多角度图片</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.tiamatworld.com/" target="_blank"
+                       class="block w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg text-center font-medium transition">
+                        <i class="fas fa-external-link-alt mr-2"></i>访问 Tiamat
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 其他国内方案 -->
+        <section class="mb-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <i class="fas fa-list-ul text-blue-400"></i>
+                更多国内可用平台
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-4">
+                <!-- 百度文心一格 -->
+                <div class="tool-card bg-slate-800/60 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="bg-red-500 rounded p-2">
+                            <i class="fas fa-brain text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-red-400">百度文心一格</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">百度AI绘画平台，免费额度，支持图生图</p>
+                    <div class="flex gap-1 mb-3">
+                        <span class="text-xs bg-slate-700 px-1 py-0.5 rounded">百度账号</span>
+                        <span class="text-xs bg-green-900/50 text-green-400 px-1 py-0.5 rounded">免费</span>
+                    </div>
+                    <a href="https://yige.baidu.com/" target="_blank"
+                       class="block w-full bg-red-500/80 hover:bg-red-500 text-white py-2 rounded text-center text-sm transition">
+                        <i class="fas fa-external-link-alt mr-1"></i>访问
+                    </a>
+                </div>
+
+                <!-- 阿里通义万相 -->
+                <div class="tool-card bg-slate-800/60 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="bg-orange-500 rounded p-2">
+                            <i class="fas fa-image text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-orange-400">通义万相</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">阿里AI绘画，支持图像编辑和风格迁移</p>
+                    <div class="flex gap-1 mb-3">
+                        <span class="text-xs bg-slate-700 px-1 py-0.5 rounded">阿里账号</span>
+                        <span class="text-xs bg-green-900/50 text-green-400 px-1 py-0.5 rounded">免费额度</span>
+                    </div>
+                    <a href="https://tongyi.aliyun.com/wanxiang" target="_blank"
+                       class="block w-full bg-orange-500/80 hover:bg-orange-500 text-white py-2 rounded text-center text-sm transition">
+                        <i class="fas fa-external-link-alt mr-1"></i>访问
+                    </a>
+                </div>
+
+                <!-- 抠图工具 -->
+                <div class="tool-card bg-slate-800/60 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="bg-teal-500 rounded p-2">
+                            <i class="fas fa-cut text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-teal-400">佐糖抠图</h3>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-3">专业抠图工具，配合其他平台使用效果更好</p>
+                    <div class="flex gap-1 mb-3">
+                        <span class="text-xs bg-slate-700 px-1 py-0.5 rounded">免费抠图</span>
+                        <span class="text-xs bg-slate-700 px-1 py-0.5 rounded">批量处理</span>
+                    </div>
+                    <a href="https://picwish.cn/" target="_blank"
+                       class="block w-full bg-teal-500/80 hover:bg-teal-500 text-white py-2 rounded text-center text-sm transition">
+                        <i class="fas fa-external-link-alt mr-1"></i>访问
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用策略 -->
+        <section class="mb-10">
+            <div class="bg-slate-800/60 rounded-xl p-6 border border-yellow-500/50">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                    <i class="fas fa-lightbulb text-yellow-400"></i>
+                    最佳使用策略
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-medium text-yellow-400 mb-2">推荐工作流程：</h3>
+                        <ol class="space-y-2 text-slate-300 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-arrow-right text-yellow-400"></i>
+                                <span>使用<strong class="text-white">佐糖/picwish</strong>去除原图片背景</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-arrow-right text-yellow-400"></i>
+                                <span>在<strong class="text-white">liblibAI</strong>上传抠图后的图片</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-arrow-right text-yellow-400"></i>
+                                <span>使用<strong class="text-white">ControlNet</strong>控制生成角度</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-arrow-right text-yellow-400"></i>
+                                <span>批量生成正面、侧面、背面等视图</span>
+                            </li>
+                        </ol>
+                    </div>
+                    <div>
+                        <h3 class="font-medium text-green-400 mb-2">关键技巧：</h3>
+                        <ul class="space-y-2 text-slate-300 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400"></i>
+                                <span>使用<strong class="text-white">IP-Adapter</strong>保持商品外观一致</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400"></i>
+                                <span>用<strong class="text-white">图生图</strong>模式，强度设为0.5-0.7</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400"></i>
+                                <span>提示词描述目标视角，如"side view product"</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-green-400"></i>
+                                <span>多尝试几次，选择最佳结果</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 角度提示词 -->
+        <section class="mb-10">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <i class="fas fa-language text-blue-400"></i>
+                角度提示词参考（Prompt）
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <div class="bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <p class="font-medium text-white mb-1">正面视角</p>
+                    <p class="text-xs text-slate-400 font-mono">front view, front angle</p>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <p class="font-medium text-white mb-1">背面视角</p>
+                    <p class="text-xs text-slate-400 font-mono">back view, rear angle</p>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <p class="font-medium text-white mb-1">左侧视角</p>
+                    <p class="text-xs text-slate-400 font-mono">left side view, left angle</p>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <p class="font-medium text-white mb-1">右侧视角</p>
+                    <p class="text-xs text-slate-400 font-mono">right side view, right angle</p>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <p class="font-medium text-white mb-1">顶视角度</p>
+                    <p class="text-xs text-slate-400 font-mono">top view, overhead angle</p>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-3 border border-slate-700">
+                    <p class="font-medium text-white mb-1">斜视角</p>
+                    <p class="text-xs text-slate-400 font-mono">45 degree angle view</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 视频教程 -->
+        <section class="mb-8">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                <i class="fas fa-play-circle text-red-400"></i>
+                视频教程（B站）
+            </h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <a href="https://www.bilibili.com/search?keyword=liblibAI+%E5%A4%9A%E8%A7%92%E5%BA%A6" target="_blank"
+                   class="bg-slate-800 rounded-lg p-4 flex items-center gap-3 hover:bg-slate-700 transition border border-slate-700">
+                    <i class="fas fa-video text-blue-400 text-3xl"></i>
+                    <div>
+                        <p class="font-medium">liblibAI 多角度生成教程</p>
+                        <p class="text-xs text-slate-400">搜索B站相关视频教程</p>
+                    </div>
+                </a>
+                <a href="https://www.bilibili.com/search?keyword=ControlNet+%E5%A4%9A%E8%A7%86%E5%BA%A6" target="_blank"
+                   class="bg-slate-800 rounded-lg p-4 flex items-center gap-3 hover:bg-slate-700 transition border border-slate-700">
+                    <i class="fas fa-play text-red-400 text-3xl"></i>
+                    <div>
+                        <p class="font-medium">ControlNet 角度控制教程</p>
+                        <p class="text-xs text-slate-400">学习如何精确控制生成角度</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 帮助模态框 -->
+    <div id="helpModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+        <div class="bg-slate-800 rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-slate-700">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">详细使用教程</h2>
+                <button id="closeHelp" class="text-slate-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="space-y-6 text-slate-300">
+                <!-- liblibAI详细教程 -->
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                    <h3 class="font-medium text-purple-400 mb-3 flex items-center gap-2">
+                        <i class="fas fa-palette"></i>
+                        liblibAI 使用详解
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <p><strong class="text-white">注册：</strong>访问 liblibAI.com，使用微信/手机号注册，获得免费额度</p>
+                        <p><strong class="text-white">图生图：</strong>
+                        <br>1. 点击"创作" → 选择"图生图"
+                        <br>2. 上传你的商品图片
+                        <br>3. 设置重绘强度 0.5-0.7（保持原商品特征）</p>
+                        <p><strong class="text-white">ControlNet设置：</strong>
+                        <br>1. 启用ControlNet
+                        <br>2. 选择"OpenPose"或"Canny"控制姿态
+                        <br>3. 上传参考图或手动调整角度</p>
+                        <p><strong class="text-white">IP-Adapter：</strong>
+                        <br>使用IP-Adapter可以让生成的图片保持原商品外观一致性</p>
+                        <p><strong class="text-white">提示词示例：</strong>
+                        <br>正面："product front view, clean background, professional photography"
+                        <br>侧面："product left side view, same style, white background"</p>
+                    </div>
+                </div>
+
+                <!-- 抠图配合 -->
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                    <h3 class="font-medium text-teal-400 mb-3 flex items-center gap-2">
+                        <i class="fas fa-cut"></i>
+                        抠图配合使用
+                    </h3>
+                    <p class="text-sm">建议先用抠图工具（佐糖/picwish）去除背景，上传干净的商品图到liblibAI，效果会更好。
+                    <br>干净的背景可以让AI更准确地理解商品结构，生成更真实的多角度视图。</p>
+                </div>
+
+                <!-- 常见问题 -->
+                <div class="bg-slate-900/50 rounded-lg p-4">
+                    <h3 class="font-medium text-yellow-400 mb-3 flex items-center gap-2">
+                        <i class="fas fa-question-circle"></i>
+                        常见问题
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <div>
+                            <strong class="text-white">Q: 生成的商品外观不一致？</strong>
+                            <br>A: 使用IP-Adapter，降低重绘强度到0.4-0.5
+                        </div>
+                        <div>
+                            <strong class="text-white">Q: 效果不够真实？</strong>
+                            <br>A: 尝试不同模型（如Realistic Vision），添加"photorealistic"提示词
+                        </div>
+                        <div>
+                            <strong class="text-white">Q: 背景太复杂怎么办？</strong>
+                            <br>A: 先用抠图工具处理，或添加"simple background, white background"提示词
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="closeHelp2" class="mt-6 w-full bg-purple-500 hover:bg-purple-600 text-white py-2 rounded-lg transition">
+                开始使用
+            </button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-slate-800/70 border-t border-slate-700 py-6 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-400">
+            <p class="flex items-center justify-center gap-2">
+                <i class="fas fa-heart text-red-400"></i>
+                所有工具均在国内可直接访问，无需VPN
+            </p>
+            <p class="mt-2 text-sm">如有问题，请在B站搜索相关教程或查看各平台帮助文档</p>
+        </div>
+    </footer>
+
+    <script>
+        const helpBtn = document.getElementById('helpBtn');
+        const helpModal = document.getElementById('helpModal');
+        const closeHelp = document.getElementById('closeHelp');
+        const closeHelp2 = document.getElementById('closeHelp2');
+
+        helpBtn.addEventListener('click', () => helpModal.classList.remove('hidden'));
+        closeHelp.addEventListener('click', () => helpModal.classList.add('hidden'));
+        closeHelp2.addEventListener('click', () => helpModal.classList.add('hidden'));
+        helpModal.addEventListener('click', (e) => {
+            if (e.target === helpModal) helpModal.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

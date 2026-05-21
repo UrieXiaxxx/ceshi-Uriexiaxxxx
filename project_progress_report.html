@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专项工作阶段性汇报 - 鞋服连锁品牌智能选址</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .meta-info .item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        .status-badge-yellow {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffc107;
+        }
+
+        .status-badge-green {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #28a745;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        section h2 {
+            font-size: 20px;
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        section h3 {
+            font-size: 16px;
+            color: #444;
+            margin: 15px 0 10px 0;
+        }
+
+        .goal-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .goal-box .label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .milestone-item {
+            background: #fff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .milestone-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102,126,234,0.1);
+        }
+
+        .milestone-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .milestone-title {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .progress-bar {
+            width: 100px;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #666;
+            margin-left: 10px;
+        }
+
+        .milestone-content {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .milestone-content .action {
+            margin: 8px 0;
+        }
+
+        .milestone-content .label-inline {
+            color: #667eea;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        .status-yellow {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-green {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-red {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-blue {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .risk-item {
+            background: #fff;
+            border-left: 4px solid;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .risk-yellow {
+            border-left-color: #ffc107;
+            background: #fffbeb;
+        }
+
+        .risk-green {
+            border-left-color: #28a745;
+            background: #f0fff4;
+        }
+
+        .risk-red {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .risk-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .risk-content {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .plan-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .plan-date {
+            background: #667eea;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .plan-action {
+            flex: 1;
+        }
+
+        .support-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .support-item .question {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .benefit-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .benefit-box .amount {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .benefit-box .unit {
+            font-size: 16px;
+        }
+
+        .benefit-details {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+            }
+            .header {
+                background: #667eea;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>专项工作/项目名称 阶段性汇报</h1>
+            <div class="subtitle">鞋服连锁品牌智能选址 - 另类数据基建与特征工程</div>
+            <div class="meta-info">
+                <div class="item">
+                    <span>汇报人：</span>
+                    <strong>夏清宇</strong>
+                </div>
+                <div class="item">
+                    <span>汇报日期：</span>
+                    <strong>2026年5月15日</strong>
+                </div>
+                <div class="item">
+                    <span>项目周期：</span>
+                    <strong>2026.04.20 - 2026.10.20</strong>
+                </div>
+            </div>
+            <div class="status-badge-green">当前状态：按计划推进</div>
+        </div>
+
+        <div class="content">
+            <section>
+                <h2>一、专项背景与核心目标</h2>
+
+                <div class="goal-box">
+                    <div class="label">业务痛点</div>
+                    <div>当前新店选址评估高度依赖拓展人员主观经验，缺乏客观量化依据；历史闭店率约15-30%，每年造成数百万元沉没成本。</div>
+                </div>
+
+                <div class="goal-box">
+                    <div class="label">核心目标</div>
+                    <div>
+                        <p><strong>数据覆盖：</strong>完成3个试点城市（上海/北京/周口）的网格级客流、POI、竞品、房价、交通等8类数据接入。</p>
+                        <p><strong>特征仓库：</strong>输出包含H3网格密度、品牌共生张量、空间滞后、节假日编码等50+特征的特征仓库。</p>
+                        <p><strong>基线模型：</strong>基于历史门店数据，训练出首版预测模型，盲测MAPE ≤ 35%。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>二、核心工作进展</h2>
+
+                <h3>1. 已完成里程碑</h3>
+
+                <div class="milestone-item">
+                    <div class="milestone-header">
+                        <div class="milestone-title">高德API POI实际抓取逻辑制定与启动</div>
+                        <div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%"></div>
+                            </div>
+                            <span class="progress-text">50%</span>
+                        </div>
+                    </div>
+                    <div class="milestone-content">
+                        <div class="action"><span class="label-inline">核心动作：</span>完成Python脚本开发，支持分页、重试、增量保存；已配置高德免费配额（日调用5000次）。</div>
+                        <div class="action"><span class="label-inline">产出成果：</span>已开始基于免费额度逐步获取上海、北京的核心竞品（优衣库、ZARA等）POI数据，预计3-4个月完成全部所需POI的采集。</div>
+                    </div>
+                </div>
+
+                <div class="milestone-item">
+                    <div class="milestone-header">
+                        <div class="milestone-title">等时圈逻辑制定</div>
+                        <div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <span class="progress-text">40%</span>
+                        </div>
+                    </div>
+                    <div class="milestone-content">
+                        <div class="action"><span class="label-inline">核心动作：</span>完成基于OSMnx/OpenStreetMap的步行等时圈生成方案，确定15分钟、30分钟阈值，并规划了等时圈内POI、人口等特征提取流程。</div>
+                        <div class="action"><span class="label-inline">产出成果：</span>技术方案文档及示例代码，待实际运行生成。</div>
+                    </div>
+                </div>
+
+                <div class="milestone-item">
+                    <div class="milestone-header">
+                        <div class="milestone-title">历史气温数据获取</div>
+                        <div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="progress-text">100%</span>
+                        </div>
+                    </div>
+                    <div class="milestone-content">
+                        <div class="action"><span class="label-inline">核心动作：</span>使用Open-Meteo免费API，成功获取上海、北京、周口三城2019-2025年每日最高温、最低温、平均温及天气代码。</div>
+                        <div class="action"><span class="label-inline">产出成果：</span>weather_Shanghai.csv、weather_Beijing.csv、weather_Zhoukou.csv，已入库。</div>
+                    </div>
+                </div>
+
+                <div class="milestone-item">
+                    <div class="milestone-header">
+                        <div class="milestone-title">节假日距离特征逻辑制定</div>
+                        <div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                            <span class="progress-text">100%</span>
+                        </div>
+                    </div>
+                    <div class="milestone-content">
+                        <div class="action"><span class="label-inline">核心动作：</span>基于chinese_calendar库，完成每日节假日标记、调休识别、距离前后节假日天数计算等全套逻辑。</div>
+                        <div class="action"><span class="label-inline">产出成果：</span>calendar_features.csv（2020-2026年），可直接用于特征工程。</div>
+                    </div>
+                </div>
+
+                <div class="milestone-item">
+                    <div class="milestone-header">
+                        <div class="milestone-title">内部历史业绩数据初步整理</div>
+                        <div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 30%"></div>
+                            </div>
+                            <span class="progress-text">30%</span>
+                        </div>
+                    </div>
+                    <div class="milestone-content">
+                        <div class="action"><span class="label-inline">核心动作：</span>梳理近5年38家存续门店的经营数据（月销售额、租金、面积等），部分经纬度尚未补全。</div>
+                        <div class="action"><span class="label-inline">产出成果：</span>初步的01_store_basic、02_store_performance草稿表，待清洗。</div>
+                    </div>
+                </div>
+
+                <div class="milestone-item">
+                    <div class="milestone-header">
+                        <div class="milestone-title">H3网格底层方案设计</div>
+                        <div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 50%"></div>
+                            </div>
+                            <span class="progress-text">50%</span>
+                        </div>
+                    </div>
+                    <div class="milestone-content">
+                        <div class="action"><span class="label-inline">核心动作：</span>选定Resolution 9作为空间分析粒度，完成坐标→H3索引映射的逻辑设计；引入DESAN畸变修正算法理论。</div>
+                        <div class="action"><span class="label-inline">产出成果：</span>技术方案文档，尚未进行全量映射。</div>
+                    </div>
+                </div>
+
+                <h3>2. 进行中任务</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>任务名称</th>
+                            <th>当前进度</th>
+                            <th>预计完成时间</th>
+                            <th>状态说明</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>高德POI全量数据获取</td>
+                            <td>10%</td>
+                            <td>2026.08.30</td>
+                            <td><span class="status-tag status-yellow">受限于免费配额，需分散到数月完成</span></td>
+                        </tr>
+                        <tr>
+                            <td>等时圈计算与特征提取</td>
+                            <td>5%</td>
+                            <td>2026.06.15</td>
+                            <td><span class="status-tag status-blue">方案已定，待实际运行</span></td>
+                        </tr>
+                        <tr>
+                            <td>信令客流数据采购</td>
+                            <td>0%</td>
+                            <td>暂停</td>
+                            <td><span class="status-tag status-yellow">暂未发起采购，先使用代理</span></td>
+                        </tr>
+                        <tr>
+                            <td>空间滞后特征计算</td>
+                            <td>5%</td>
+                            <td>2026.06.20</td>
+                            <td><span class="status-tag status-blue">理论完成，缺部分竞品坐标数据</span></td>
+                        </tr>
+                        <tr>
+                            <td>M-Huff λ系数标定</td>
+                            <td>0%</td>
+                            <td>待定</td>
+                            <td><span class="status-tag status-yellow">前置依赖：真实客流数据</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>三、专项成果与业务价值</h2>
+
+                <div class="milestone-item">
+                    <div class="milestone-content">
+                        <div class="action"><span class="label-inline">自动化采集能力：</span>已具备从高德、Open-Meteo、OSMnx等免费源稳定获取POI、气温、路网、节假日数据的能力，后续可零边际成本扩展至其他城市。</div>
+                        <div class="action"><span class="label-inline">时序特征就绪：</span>节假日距离、历史气温已完成，可直接用于预测模型的时间特征构建。</div>
+                        <div class="action"><span class="label-inline">成本控制：</span>除人力外，当前阶段未产生任何外部采购支出。利用免费API和开源库维持了极低成本。</div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>四、当前卡点与风险暴露</h2>
+
+                <div class="risk-item risk-yellow">
+                    <div class="risk-title">【高德免费配额限制 — 黄色预警】</div>
+                    <div class="risk-content">
+                        <p><strong>具体表现：</strong>日调用5000次限制，单个城市POI完整采集需3-4个月，影响特征工程进度。</p>
+                        <p><strong>影响评估：</strong>若不提升配额，竞品密度、咖啡店密度等关键特征将严重滞后，模型开发至少推迟2个月。</p>
+                    </div>
+                </div>
+
+                <div class="risk-item risk-green">
+                    <div class="risk-title">【历史门店经纬度补全 — 绿色，待处理】</div>
+                    <div class="risk-content">
+                        <p>部分门店缺少精确经纬度，将使用高德地理编码API批量补全，预计1周内完成。</p>
+                    </div>
+                </div>
+
+                <div class="risk-item risk-green">
+                    <div class="risk-title">【等时圈计算资源 — 绿色，已解决】</div>
+                    <div class="risk-content">
+                        <p>已制定逻辑，等待实际运行。</p>
+                    </div>
+                </div>
+
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">
+                    注：历史老店的面宽、层高等物理参数不存在缺失，后续将由业务方提供，不会阻塞特征工程。
+                </p>
+            </section>
+
+            <section>
+                <h2>五、下一步计划与所需支持</h2>
+
+                <h3>1. 近期行动计划 (Next 1-2 Weeks)</h3>
+
+                <div class="plan-item">
+                    <div class="plan-date">5.22前</div>
+                    <div class="plan-action">完成所有历史门店的经纬度补全（高德地理编码API）。</div>
+                </div>
+
+                <div class="plan-item">
+                    <div class="plan-date">5.25前</div>
+                    <div class="plan-action">启动等时圈实际计算，先对上海5家典型门店生成15分钟步行等时圈，并提取圈内POI统计。</div>
+                </div>
+
+                <div class="plan-item">
+                    <div class="plan-date">5.30前</div>
+                    <div class="plan-action">与财务部对接，获取各门店近3年物业费及杂费明细（用于总占据成本计算）。</div>
+                </div>
+
+                <div class="plan-item">
+                    <div class="plan-date">6.05前</div>
+                    <div class="plan-action">使用已有POI数据（即使不完整）计算竞品密度、咖啡店密度等基础特征，提交首版特征宽表。</div>
+                </div>
+
+                <h3>2. 需协调与决策事项</h3>
+
+                <div class="support-item">
+                    <div class="question">配额提升方向确认</div>
+                    <div>为加速POI采集，请领导确认是否进行高德企业认证（免费，需营业执照，提升至30万次/日）？如可行，建议本周内提交材料。</div>
+                </div>
+
+                <div class="support-item">
+                    <div class="question">客流数据方案确认</div>
+                    <div>暂用POI密度+房价作为客流代理，待模型基线跑通后再评估采购需求。</div>
+                </div>
+            </section>
+
+            <section>
+                <h2>六、预期收益（成本节省）</h2>
+
+                <div class="benefit-box">
+                    <div class="unit">预计每年可降低成本</div>
+                    <div class="amount">100万元</div>
+                    <div class="benefit-details">
+                        <div>
+                            <div style="font-weight: 600;">首年投入</div>
+                            <div>35-60万元</div>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">投资回收期</div>
+                            <div>5-7个月</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="font-size: 14px; color: #666; margin-top: 15px;">
+                    基于行业保守数据估算，本系统建成后，通过减少选址失败导致的闭店损失、优化人力配置、降低数据采购及缩短决策周期，实现成本节省。
+                </p>
+            </section>
+        </div>
+
+        <div class="footer">
+            汇报日期：2026年5月15日 | 汇报人：夏清宇
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品多角度图片生成器 - Hugging Face免费AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hf: '#FFD21E',
+                        dark: '#1a1a2e',
+                        card: '#16213e',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hf-embed { width: 100%; height: 800px; border: none; }
+        .tool-btn { transition: all 0.3s; }
+        .tool-btn:hover { transform: scale(1.02); }
+        .tool-btn.active { ring: 2px; ring-color: #FFD21E; }
+        .loading-spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #FFD21E;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .angle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    </style>
+</head>
+<body class="bg-dark text-white min-h-screen">
+    <!-- 顶部导航 -->
+    <header class="bg-card border-b border-gray-700 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-hf rounded-lg p-2">
+                    <i class="fas fa-cube text-dark"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold">商品多角度图片生成器</h1>
+                    <p class="text-xs text-gray-400">基于 Hugging Face 免费 AI</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="bg-green-500/20 text-green-400 text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                    <i class="fas fa-check-circle"></i> 完全免费
+                </span>
+                <button id="helpBtn" class="bg-card hover:bg-gray-700 px-3 py-2 rounded-lg text-sm transition">
+                    <i class="fas fa-question-circle mr-1"></i>帮助
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 工具选择栏 -->
+    <nav class="bg-card/50 border-b border-gray-700 py-4">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-4 flex-wrap">
+                <button data-tool="stable-zero123" class="tool-btn active bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                    <i class="fas fa-star"></i>
+                    <span>Stable Zero123</span>
+                    <span class="text-xs bg-white/20 px-1 rounded">推荐</span>
+                </button>
+                <button data-tool="zero123" class="tool-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                    <i class="fas fa-sync"></i>
+                    <span>Zero-1-to-3</span>
+                </button>
+                <button data-tool="tripo3d" class="tool-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                    <i class="fas fa-cube"></i>
+                    <span>Tripo3D</span>
+                    <span class="text-xs bg-white/20 px-1 rounded">3D模型</span>
+                </button>
+                <button data-tool="tripoSR" class="tool-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                    <i class="fas fa-box"></i>
+                    <span>TripoSR</span>
+                </button>
+            </div>
+            <p id="toolDescription" class="text-center text-gray-400 text-sm mt-3">
+                Stability AI 官方版本，效果稳定，质量最高，支持任意角度生成
+            </p>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        <!-- 嵌入区域 -->
+        <div class="grid lg:grid-cols-4 gap-6">
+            <!-- 左侧：使用指南 -->
+            <div class="lg:col-span-1 space-y-4">
+                <div class="bg-card rounded-xl p-4 border border-gray-700">
+                    <h3 class="font-bold text-hf mb-3 flex items-center gap-2">
+                        <i class="fas fa-list-ol"></i> 使用步骤
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-2 bg-dark rounded-lg">
+                            <span class="bg-hf text-dark text-xs font-bold px-2 py-1 rounded">1</span>
+                            <div>
+                                <p class="text-sm font-medium">上传商品图片</p>
+                                <p class="text-xs text-gray-400">点击右侧界面的上传区域</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2 bg-dark rounded-lg">
+                            <span class="bg-hf text-dark text-xs font-bold px-2 py-1 rounded">2</span>
+                            <div>
+                                <p class="text-sm font-medium">设置角度参数</p>
+                                <p class="text-xs text-gray-400">调整方位角和仰角数值</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2 bg-dark rounded-lg">
+                            <span class="bg-hf text-dark text-xs font-bold px-2 py-1 rounded">3</span>
+                            <div>
+                                <p class="text-sm font-medium">点击生成</p>
+                                <p class="text-xs text-gray-400">等待AI处理（约10-30秒）</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-2 bg-dark rounded-lg">
+                            <span class="bg-hf text-dark text-xs font-bold px-2 py-1 rounded">4</span>
+                            <div>
+                                <p class="text-sm font-medium">下载结果</p>
+                                <p class="text-xs text-gray-400">右键保存生成的图片</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 角度参考 -->
+                <div class="bg-card rounded-xl p-4 border border-gray-700">
+                    <h3 class="font-bold text-blue-400 mb-3 flex items-center gap-2">
+                        <i class="fas fa-compass"></i> 角度参数参考
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between items-center p-2 bg-dark rounded">
+                            <span class="text-gray-300">正面视角</span>
+                            <span class="text-green-400 font-mono">Azimuth: 0°</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-dark rounded">
+                            <span class="text-gray-300">右侧面</span>
+                            <span class="text-blue-400 font-mono">Azimuth: 90°</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-dark rounded">
+                            <span class="text-gray-300">背面视角</span>
+                            <span class="text-purple-400 font-mono">Azimuth: 180°</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-dark rounded">
+                            <span class="text-gray-300">左侧面</span>
+                            <span class="text-yellow-400 font-mono">Azimuth: -90° 或 270°</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-dark rounded">
+                            <span class="text-gray-300">俯视角度</span>
+                            <span class="text-orange-400 font-mono">Elevation: 30°-60°</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片建议 -->
+                <div class="bg-card rounded-xl p-4 border border-gray-700">
+                    <h3 class="font-bold text-green-400 mb-3 flex items-center gap-2">
+                        <i class="fas fa-lightbulb"></i> 图片建议
+                    </h3>
+                    <ul class="text-sm text-gray-300 space-y-1">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>白色或纯色背景</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>商品居中占主体</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>光线均匀无阴影</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>分辨率512x512+</li>
+                        <li><i class="fas fa-times text-red-400 mr-2"></i>避免复杂背景</li>
+                        <li><i class="fas fa-times text-red-400 mr-2"></i>避免遮挡或重叠</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 右侧：嵌入的Hugging Face界面 -->
+            <div class="lg:col-span-3">
+                <div class="bg-card rounded-xl border border-gray-700 overflow-hidden">
+                    <!-- 工具标题 -->
+                    <div class="bg-gray-800 px-4 py-3 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <img src="https://huggingface.co/front/assets/huggingface_logo.svg" alt="HF" class="h-5">
+                            <span id="toolTitle" class="text-sm font-medium">Stable Zero123 - Hugging Face Space</span>
+                        </div>
+                        <a id="toolLink" href="https://huggingface.co/spaces/stabilityai/stable-zero123" target="_blank"
+                           class="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                            <i class="fas fa-external-link-alt"></i>
+                            在HF上打开
+                        </a>
+                    </div>
+
+                    <!-- iframe容器 -->
+                    <div id="iframeContainer" class="relative">
+                        <div id="loadingIndicator" class="absolute inset-0 bg-card flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="loading-spinner mx-auto mb-4"></div>
+                                <p class="text-gray-400">正在加载 Hugging Face Space...</p>
+                                <p class="text-xs text-gray-500 mt-1">首次加载可能需要几秒钟</p>
+                            </div>
+                        </div>
+                        <iframe id="hfEmbed" class="hf-embed"
+                                src="https://huggingface.co/spaces/stabilityai/stable-zero123"
+                                onload="document.getElementById('loadingIndicator').style.display='none'"
+                                allow="camera; microphone; clipboard-write"></iframe>
+                    </div>
+                </div>
+
+                <!-- 备用链接提示 -->
+                <div class="mt-4 bg-yellow-500/10 border border-yellow-500/30 rounded-lg p-4">
+                    <p class="text-yellow-400 text-sm flex items-center gap-2">
+                        <i class="fas fa-info-circle"></i>
+                        如果iframe无法加载，请点击上方"在HF上打开"链接直接访问 Hugging Face Space
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部：其他工具快速链接 -->
+        <section class="mt-8 bg-card rounded-xl p-6 border border-gray-700">
+            <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                <i class="fas fa-th text-hf"></i>
+                更多免费AI工具
+            </h3>
+            <div class="grid md:grid-cols-4 gap-4">
+                <a href="https://huggingface.co/spaces/cvlab/zero123" target="_blank"
+                   class="bg-dark hover:bg-gray-800 rounded-lg p-4 transition border border-gray-700 hover:border-blue-500">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="bg-blue-500 rounded p-2">
+                            <i class="fas fa-sync text-white"></i>
+                        </div>
+                        <span class="font-medium">Zero-1-to-3</span>
+                    </div>
+                    <p class="text-xs text-gray-400">原始学术版本，支持自定义角度</p>
+                </a>
+                <a href="https://huggingface.co/spaces/stabilityai/TripoSR" target="_blank"
+                   class="bg-dark hover:bg-gray-800 rounded-lg p-4 transition border border-gray-700 hover:border-orange-500">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="bg-orange-500 rounded p-2">
+                            <i class="fas fa-box text-white"></i>
+                        </div>
+                        <span class="font-medium">TripoSR</span>
+                    </div>
+                    <p class="text-xs text-gray-400">图片转3D模型，快速生成</p>
+                </a>
+                <a href="https://www.tripo3d.ai/" target="_blank"
+                   class="bg-dark hover:bg-gray-800 rounded-lg p-4 transition border border-gray-700 hover:border-purple-500">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="bg-purple-500 rounded p-2">
+                            <i class="fas fa-cube text-white"></i>
+                        </div>
+                        <span class="font-medium">Tripo3D</span>
+                    </div>
+                    <p class="text-xs text-gray-400">专业3D平台，免费额度</p>
+                </a>
+                <a href="https://meshy.ai/" target="_blank"
+                   class="bg-dark hover:bg-gray-800 rounded-lg p-4 transition border border-gray-700 hover:border-cyan-500">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="bg-cyan-500 rounded p-2">
+                            <i class="fas fa-shapes text-white"></i>
+                        </div>
+                        <span class="font-medium">Meshy.ai</span>
+                    </div>
+                    <p class="text-xs text-gray-400">3D生成+渲染，免费试用</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- 视频教程 -->
+        <section class="mt-6 bg-card rounded-xl p-6 border border-gray-700">
+            <h3 class="font-bold text-lg mb-4 flex items-center gap-2">
+                <i class="fas fa-play-circle text-red-500"></i>
+                视频教程
+            </h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <a href="https://www.bilibili.com/search?keyword=stable+zero123+%E6%95%99%E7%A8%8B" target="_blank"
+                   class="bg-dark rounded-lg p-4 flex items-center gap-3 hover:bg-gray-800 transition">
+                    <i class="fas fa-video text-blue-500 text-2xl"></i>
+                    <div>
+                        <p class="font-medium">中文教程</p>
+                        <p class="text-xs text-gray-400">B站搜索 Stable Zero123 教程</p>
+                    </div>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=zero-1-to-3+tutorial+product" target="_blank"
+                   class="bg-dark rounded-lg p-4 flex items-center gap-3 hover:bg-gray-800 transition">
+                    <i class="fab fa-youtube text-red-500 text-2xl"></i>
+                    <div>
+                        <p class="font-medium">英文教程</p>
+                        <p class="text-xs text-gray-400">YouTube 搜索使用教程</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 帮助模态框 -->
+    <div id="helpModal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+        <div class="bg-card rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-gray-700">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold flex items-center gap-2">
+                    <i class="fas fa-question-circle text-hf"></i>
+                    使用帮助
+                </h2>
+                <button id="closeHelp" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-gray-300">
+                <div class="bg-dark rounded-lg p-4">
+                    <h3 class="font-medium text-white mb-2 flex items-center gap-2">
+                        <i class="fas fa-star text-hf"></i>
+                        为什么选择这些工具？
+                    </h3>
+                    <p class="text-sm">这些工具基于最新AI研究（如Zero-1-to-3论文），能真正理解商品3D结构，生成真实的多角度视图，而非简单CSS变换。</p>
+                </div>
+
+                <div class="bg-dark rounded-lg p-4">
+                    <h3 class="font-medium text-white mb-2 flex items-center gap-2">
+                        <i class="fas fa-check-circle text-green-400"></i>
+                        Stable Zero123 vs Zero-1-to-3
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p class="text-green-400 font-medium mb-1">Stable Zero123</p>
+                            <ul class="text-gray-400 space-y-1">
+                                <li>• Stability AI官方版本</li>
+                                <li>• 效果更稳定</li>
+                                <li>• 质量更高</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="text-blue-400 font-medium mb-1">Zero-1-to-3</p>
+                            <ul class="text-gray-400 space-y-1">
+                                <li>• 学术研究原始版</li>
+                                <li>• 参数更灵活</li>
+                                <li>• 支持更多自定义</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-dark rounded-lg p-4">
+                    <h3 class="font-medium text-white mb-2 flex items-center gap-2">
+                        <i class="fas fa-cube text-purple-400"></i>
+                        3D工具的优势
+                    </h3>
+                    <p class="text-sm">TripoSR和Tripo3D生成完整3D模型，你可以：<br>
+                    • 在线预览任意角度<br>
+                    • 导出OBJ/GLB格式<br>
+                    • 使用其他软件渲染<br>
+                    • 自定义光照和材质</p>
+                </div>
+
+                <div class="bg-dark rounded-lg p-4">
+                    <h3 class="font-medium text-white mb-2 flex items-center gap-2">
+                        <i class="fas fa-exclamation-triangle text-yellow-400"></i>
+                        常见问题
+                    </h3>
+                    <ul class="text-sm space-y-2">
+                        <li><strong class="text-white">Q: 生成效果不好？</strong><br>
+                        A: 尝试更换图片（更简洁背景）、调整角度参数、或使用不同工具。</li>
+                        <li><strong class="text-white">Q: 加载很慢？</strong><br>
+                        A: Hugging Face Space首次加载较慢，请耐心等待或直接访问官网。</li>
+                        <li><strong class="text-white">Q: 能商用吗？</strong><br>
+                        A: 请查看各平台使用条款，HF学术模型通常可自由使用。</li>
+                    </ul>
+                </div>
+            </div>
+            <button id="closeHelp2" class="mt-6 w-full bg-hf hover:bg-yellow-400 text-dark font-bold py-2 rounded-lg transition">
+                开始使用
+            </button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-card border-t border-gray-700 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-400 text-sm">
+            <p>工具来源于 Hugging Face 及各AI平台，请遵守使用条款</p>
+            <p class="mt-1 flex items-center justify-center gap-2">
+                <i class="fas fa-heart text-red-400"></i>
+                感谢 Stability AI、cvlab 等研究团队的开源贡献
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 工具配置
+        const tools = {
+            'stable-zero123': {
+                name: 'Stable Zero123',
+                url: 'https://huggingface.co/spaces/stabilityai/stable-zero123',
+                description: 'Stability AI 官方版本，效果稳定，质量最高，支持任意角度生成',
+                color: 'green'
+            },
+            'zero123': {
+                name: 'Zero-1-to-3',
+                url: 'https://huggingface.co/spaces/cvlab/zero123',
+                description: '原始学术版本，支持精细角度调节，完全开源免费',
+                color: 'blue'
+            },
+            'tripo3d': {
+                name: 'Tripo3D',
+                url: 'https://www.tripo3d.ai/',
+                description: '专业3D生成平台，生成模型后可渲染任意角度，每月免费额度',
+                color: 'purple'
+            },
+            'tripoSR': {
+                name: 'TripoSR',
+                url: 'https://huggingface.co/spaces/stabilityai/TripoSR',
+                description: 'Stability AI的快速3D生成工具，生成后可在线预览多角度',
+                color: 'orange'
+            }
+        };
+
+        // DOM元素
+        const toolBtns = document.querySelectorAll('.tool-btn');
+        const hfEmbed = document.getElementById('hfEmbed');
+        const toolTitle = document.getElementById('toolTitle');
+        const toolLink = document.getElementById('toolLink');
+        const toolDescription = document.getElementById('toolDescription');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const helpModal = document.getElementById('helpModal');
+        const helpBtn = document.getElementById('helpBtn');
+        const closeHelp = document.getElementById('closeHelp');
+        const closeHelp2 = document.getElementById('closeHelp2');
+
+        let currentTool = 'stable-zero123';
+
+        // 切换工具
+        toolBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const toolId = btn.dataset.tool;
+                if (toolId === currentTool) return;
+
+                // 更新按钮状态
+                toolBtns.forEach(b => b.classList.remove('active', 'ring-2', 'ring-yellow-400'));
+                btn.classList.add('active', 'ring-2', 'ring-yellow-400');
+
+                // 更新内容
+                const tool = tools[toolId];
+                currentTool = toolId;
+
+                toolTitle.textContent = `${tool.name} - ${toolId.includes('tripo') ? '官网' : 'Hugging Face Space'}`;
+                toolDescription.textContent = tool.description;
+                toolLink.href = tool.url;
+
+                // 显示加载指示器
+                loadingIndicator.style.display = 'flex';
+
+                // 切换iframe
+                hfEmbed.src = tool.url;
+            });
+        });
+
+        // iframe加载完成
+        hfEmbed.addEventListener('load', () => {
+            loadingIndicator.style.display = 'none';
+        });
+
+        // 帮助模态框
+        helpBtn.addEventListener('click', () => helpModal.classList.remove('hidden'));
+        closeHelp.addEventListener('click', () => helpModal.classList.add('hidden'));
+        closeHelp2.addEventListener('click', () => helpModal.classList.add('hidden'));
+        helpModal.addEventListener('click', (e) => {
+            if (e.target === helpModal) helpModal.classList.add('hidden');
+        });
+
+        // 设置默认按钮样式
+        document.querySelector('[data-tool="stable-zero123"]').classList.add('ring-2', 'ring-yellow-400');
+    </script>
+</body>
+</html>

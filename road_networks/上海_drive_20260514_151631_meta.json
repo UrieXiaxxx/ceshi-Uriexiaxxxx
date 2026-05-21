@@ -1,0 +1,8 @@
+{
+  "name": "上海",
+  "network_type": "drive",
+  "nodes": 1243,
+  "edges": 2806,
+  "timestamp": "20260514_151631",
+  "filepath": "road_networks\\上海_drive_20260514_151631.pkl"
+}

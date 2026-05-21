@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品多角度图片生成器 - 免费AI方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .tool-card { transition: all 0.3s ease; }
+        .tool-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
+        .free-badge { background: linear-gradient(135deg, #10b981, #059669); }
+        .step-number { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 min-h-screen text-white">
+    <!-- 导航 -->
+    <nav class="bg-slate-800/50 backdrop-blur-sm border-b border-slate-700">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-cube text-blue-400 text-2xl"></i>
+                <h1 class="text-xl font-bold">商品多角度图片生成器</h1>
+                <span class="free-badge text-xs px-2 py-1 rounded-full text-white">免费方案</span>
+            </div>
+            <div class="flex gap-4">
+                <button id="helpBtn" class="text-slate-300 hover:text-white transition">
+                    <i class="fas fa-question-circle mr-1"></i>使用说明
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <!-- 介绍 -->
+        <section class="text-center mb-12">
+            <h2 class="text-3xl font-bold mb-4">🆓 完全免费的多角度图片生成方案</h2>
+            <p class="text-slate-300 max-w-2xl mx-auto">
+                使用以下免费AI工具，从一张商品图片生成真实的多角度视图。
+                无需付费，无需API密钥，直接在线使用！
+            </p>
+        </section>
+
+        <!-- 上传区域 -->
+        <section id="uploadSection" class="mb-8">
+            <div class="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fas fa-upload text-blue-400"></i>
+                    第一步：准备你的商品图片
+                </h3>
+                <div id="dropZone" class="border-2 border-dashed border-slate-600 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500 hover:bg-slate-700/30 transition-all">
+                    <input type="file" id="fileInput" class="hidden" accept="image/*">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-slate-400 mb-3"></i>
+                    <p class="text-slate-300 mb-2">点击或拖拽上传商品图片</p>
+                    <p class="text-slate-500 text-sm">建议：背景简洁、光线充足、商品居中</p>
+                    <button class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg transition">
+                        <i class="fas fa-folder-open mr-2"></i>选择图片
+                    </button>
+                </div>
+                <div id="previewBox" class="hidden mt-4">
+                    <div class="flex items-center gap-4">
+                        <img id="previewImg" class="w-32 h-32 object-cover rounded-lg border border-slate-600">
+                        <div>
+                            <p class="text-green-400"><i class="fas fa-check-circle mr-2"></i>图片已准备好</p>
+                            <p class="text-slate-400 text-sm mt-1">现在选择下方工具开始生成</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 工具选择 -->
+        <section class="mb-8">
+            <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                <i class="fas fa-tools text-blue-400"></i>
+                第二步：选择免费工具（按推荐顺序排列）
+            </h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- 工具1: Hugging Face Zero123 -->
+                <div class="tool-card bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-blue-400">Zero-1-to-3</h4>
+                        <span class="free-badge text-xs px-2 py-1 rounded-full">100%免费</span>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3">从单图生成任意角度视图，学术研究成果</p>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">无需注册</span>
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">无需API</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-blue-500 text-xs">1</div>
+                            <span class="text-slate-300">点击链接打开演示页面</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-blue-500 text-xs">2</div>
+                            <span class="text-slate-300">上传你的商品图片</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-blue-500 text-xs">3</div>
+                            <span class="text-slate-300">设置角度参数，点击生成</span>
+                        </div>
+                    </div>
+                    <a href="https://huggingface.co/spaces/cvlab/zero123" target="_blank"
+                       class="block w-full bg-blue-500 hover:bg-blue-600 text-white text-center py-2 rounded-lg transition">
+                        <i class="fas fa-external-link-alt mr-2"></i>打开 Zero-1-to-3
+                    </a>
+                </div>
+
+                <!-- 工具2: Stable Zero123 -->
+                <div class="tool-card bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-green-400">Stable Zero123</h4>
+                        <span class="free-badge text-xs px-2 py-1 rounded-full">100%免费</span>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3">Stability AI出品，效果更稳定，质量更高</p>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">无需注册</span>
+                        <span class="text-xs bg-green-900/50 text-green-400 px-2 py-1 rounded">推荐首选</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-green-500 text-xs">1</div>
+                            <span class="text-slate-300">打开Hugging Face页面</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-green-500 text-xs">2</div>
+                            <span class="text-slate-300">上传图片并设置视角</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-green-500 text-xs">3</div>
+                            <span class="text-slate-300">下载生成的多角度图片</span>
+                        </div>
+                    </div>
+                    <a href="https://huggingface.co/spaces/stabilityai/stable-zero123" target="_blank"
+                       class="block w-full bg-green-500 hover:bg-green-600 text-white text-center py-2 rounded-lg transition">
+                        <i class="fas fa-external-link-alt mr-2"></i>打开 Stable Zero123 ⭐
+                    </a>
+                </div>
+
+                <!-- 工具3: TripoSR -->
+                <div class="tool-card bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-purple-400">TripoSR</h4>
+                        <span class="free-badge text-xs px-2 py-1 rounded-full">100%免费</span>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3">快速生成3D模型，可从多角度渲染导出</p>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">生成3D</span>
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">可导出OBJ</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-purple-500 text-xs">1</div>
+                            <span class="text-slate-300">上传图片生成3D模型</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-purple-500 text-xs">2</div>
+                            <span class="text-slate-300">在线预览调整角度</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-purple-500 text-xs">3</div>
+                            <span class="text-slate-300">截图或导出渲染图</span>
+                        </div>
+                    </div>
+                    <a href="https://huggingface.co/spaces/stabilityai/TripoSR" target="_blank"
+                       class="block w-full bg-purple-500 hover:bg-purple-600 text-white text-center py-2 rounded-lg transition">
+                        <i class="fas fa-external-link-alt mr-2"></i>打开 TripoSR
+                    </a>
+                </div>
+
+                <!-- 工具4: Tripo3D -->
+                <div class="tool-card bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-orange-400">Tripo3D</h4>
+                        <span class="bg-orange-500/20 text-orange-400 text-xs px-2 py-1 rounded-full">免费额度</span>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3">专业3D生成平台，每月免费生成额度</p>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">需注册</span>
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">高质量</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-orange-500 text-xs">1</div>
+                            <span class="text-slate-300">注册账号获取免费额度</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-orange-500 text-xs">2</div>
+                            <span class="text-slate-300">上传图片生成3D</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-orange-500 text-xs">3</div>
+                            <span class="text-slate-300">多角度渲染并下载图片</span>
+                        </div>
+                    </div>
+                    <a href="https://www.tripo3d.ai/" target="_blank"
+                       class="block w-full bg-orange-500 hover:bg-orange-600 text-white text-center py-2 rounded-lg transition">
+                        <i class="fas fa-external-link-alt mr-2"></i>打开 Tripo3D
+                    </a>
+                </div>
+
+                <!-- 工具5: Meshy -->
+                <div class="tool-card bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-cyan-400">Meshy.ai</h4>
+                        <span class="bg-cyan-500/20 text-cyan-400 text-xs px-2 py-1 rounded-full">免费额度</span>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3">图片转3D，支持纹理和多角度渲染</p>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">需注册</span>
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">渲染功能强</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-cyan-500 text-xs">1</div>
+                            <span class="text-slate-300">注册并上传商品图片</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-cyan-500 text-xs">2</div>
+                            <span class="text-slate-300">生成3D模型</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-cyan-500 text-xs">3</div>
+                            <span class="text-slate-300">选择角度渲染导出</span>
+                        </div>
+                    </div>
+                    <a href="https://meshy.ai/" target="_blank"
+                       class="block w-full bg-cyan-500 hover:bg-cyan-600 text-white text-center py-2 rounded-lg transition">
+                        <i class="fas fa-external-link-alt mr-2"></i>打开 Meshy.ai
+                    </a>
+                </div>
+
+                <!-- 工具6: Replicate -->
+                <div class="tool-card bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="font-bold text-red-400">Replicate</h4>
+                        <span class="bg-red-500/20 text-red-400 text-xs px-2 py-1 rounded-full">免费试用</span>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-3">多种开源模型API，新用户免费额度</p>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">需注册</span>
+                        <span class="text-xs bg-slate-700 px-2 py-1 rounded">API调用</span>
+                    </div>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-red-500 text-xs">1</div>
+                            <span class="text-slate-300">注册获取免费API额度</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-red-500 text-xs">2</div>
+                            <span class="text-slate-300">搜索Zero123++模型</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm">
+                            <div class="step-number bg-red-500 text-xs">3</div>
+                            <span class="text-slate-300">在线运行或API调用</span>
+                        </div>
+                    </div>
+                    <a href="https://replicate.com/explore" target="_blank"
+                       class="block w-full bg-red-500 hover:bg-red-600 text-white text-center py-2 rounded-lg transition">
+                        <i class="fas fa-external-link-alt mr-2"></i>打开 Replicate
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使用技巧 -->
+        <section class="mb-8">
+            <div class="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fas fa-lightbulb text-yellow-400"></i>
+                    使用技巧（提升生成效果）
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-700/50 rounded-lg p-4">
+                        <h4 class="font-medium text-green-400 mb-2"><i class="fas fa-image mr-2"></i>图片准备</h4>
+                        <ul class="text-slate-300 text-sm space-y-1">
+                            <li>• 使用白色或纯色背景</li>
+                            <li>• 商品居中，占据画面主体</li>
+                            <li>• 光线均匀，避免阴影</li>
+                            <li>• 分辨率建议 512x512 或以上</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-700/50 rounded-lg p-4">
+                        <h4 class="font-medium text-blue-400 mb-2"><i class="fas fa-sliders-h mr-2"></i>角度设置</h4>
+                        <ul class="text-slate-300 text-sm space-y-1">
+                            <li>• Azimuth（方位角）：控制左右旋转</li>
+                            <li>• Elevation（仰角）：控制上下视角</li>
+                            <li>• 正面=0°，背面=180°</li>
+                            <li>• 左侧=-90°，右侧=+90°</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 角度参数说明 -->
+        <section class="mb-8">
+            <div class="bg-slate-800/50 rounded-xl p-6 border border-slate-700">
+                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fas fa-compass text-blue-400"></i>
+                    常用角度参数参考
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                    <div class="bg-slate-700/50 rounded-lg p-3 text-center">
+                        <i class="fas fa-square text-blue-400 text-xl mb-2"></i>
+                        <p class="text-sm font-medium">正面</p>
+                        <p class="text-xs text-slate-400">Azimuth: 0°</p>
+                    </div>
+                    <div class="bg-slate-700/50 rounded-lg p-3 text-center">
+                        <i class="fas fa-arrow-left text-green-400 text-xl mb-2"></i>
+                        <p class="text-sm font-medium">左侧面</p>
+                        <p class="text-xs text-slate-400">Azimuth: -90°</p>
+                    </div>
+                    <div class="bg-slate-700/50 rounded-lg p-3 text-center">
+                        <i class="fas fa-arrow-right text-green-400 text-xl mb-2"></i>
+                        <p class="text-sm font-medium">右侧面</p>
+                        <p class="text-xs text-slate-400">Azimuth: +90°</p>
+                    </div>
+                    <div class="bg-slate-700/50 rounded-lg p-3 text-center">
+                        <i class="fas fa-square text-purple-400 text-xl mb-2"></i>
+                        <p class="text-sm font-medium">背面</p>
+                        <p class="text-xs text-slate-400">Azimuth: 180°</p>
+                    </div>
+                    <div class="bg-slate-700/50 rounded-lg p-3 text-center">
+                        <i class="fas fa-arrow-up text-orange-400 text-xl mb-2"></i>
+                        <p class="text-sm font-medium">顶面</p>
+                        <p class="text-xs text-slate-400">Elevation: +90°</p>
+                    </div>
+                    <div class="bg-slate-700/50 rounded-lg p-3 text-center">
+                        <i class="fas fa-arrow-down text-orange-400 text-xl mb-2"></i>
+                        <p class="text-sm font-medium">底面</p>
+                        <p class="text-xs text-slate-400">Elevation: -90°</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 视频教程占位 -->
+        <section class="mb-8">
+            <div class="bg-gradient-to-r from-blue-900/50 to-purple-900/50 rounded-xl p-6 border border-slate-700">
+                <h3 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fas fa-play-circle text-red-400"></i>
+                    快速上手视频
+                </h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <a href="https://www.youtube.com/results?search_query=zero-1-to-3+tutorial" target="_blank"
+                       class="bg-slate-800 rounded-lg p-4 flex items-center gap-3 hover:bg-slate-700 transition">
+                        <i class="fas fa-youtube text-red-500 text-3xl"></i>
+                        <div>
+                            <p class="font-medium">Zero-1-to-3 使用教程</p>
+                            <p class="text-slate-400 text-sm">YouTube搜索教程视频</p>
+                        </div>
+                    </a>
+                    <a href="https://www.bilibili.com/search?keyword=AI%E5%95%86%E5%9B%BE%E7%89%87%E5%A4%9A%E8%A7%86%E5%BA%A6" target="_blank"
+                       class="bg-slate-800 rounded-lg p-4 flex items-center gap-3 hover:bg-slate-700 transition">
+                        <i class="fas fa-video text-blue-500 text-3xl"></i>
+                        <div>
+                            <p class="font-medium">中文教程</p>
+                            <p class="text-slate-400 text-sm">B站搜索相关教程</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 帮助模态框 -->
+    <div id="helpModal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center hidden">
+        <div class="bg-slate-800 rounded-xl p-6 max-w-2xl w-full max-h-[80vh] overflow-y-auto border border-slate-700">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">使用说明</h2>
+                <button id="closeHelp" class="text-slate-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-slate-300">
+                <div>
+                    <h3 class="font-medium text-white mb-2">为什么推荐这些工具？</h3>
+                    <p>这些工具基于最新的AI研究成果，能够真正理解商品的3D结构，生成真实的多角度视图，而不是简单的CSS变换模拟。</p>
+                </div>
+                <div>
+                    <h3 class="font-medium text-white mb-2">哪个工具效果最好？</h3>
+                    <p><strong>Stable Zero123</strong> 是Stability AI的官方版本，效果最稳定。TripoSR适合需要完整3D模型的场景。</p>
+                </div>
+                <div>
+                    <h3 class="font-medium text-white mb-2">生成的图片能商用吗？</h3>
+                    <p>请查看各平台的使用条款。Hugging Face上的学术模型通常允许自由使用，但商业平台可能有不同规定。</p>
+                </div>
+                <div>
+                    <h3 class="font-medium text-white mb-2">效果不满意怎么办？</h3>
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li>尝试不同的图片（背景更简洁、光线更好）</li>
+                        <li>调整角度参数</li>
+                        <li>尝试不同的工具</li>
+                        <li>生成3D模型后手动调整渲染角度</li>
+                    </ul>
+                </div>
+            </div>
+            <button id="closeHelp2" class="mt-6 w-full bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">
+                我知道了
+            </button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-slate-800/50 border-t border-slate-700 py-6 mt-8">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-400">
+            <p>所有工具均为外部链接，请遵守各平台的使用条款</p>
+            <p class="mt-2 text-sm">如有问题，可查阅各工具的官方文档或社区论坛</p>
+        </div>
+    </footer>
+
+    <script>
+        // 上传功能
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const previewBox = document.getElementById('previewBox');
+        const previewImg = document.getElementById('previewImg');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-blue-500', 'bg-slate-700/30');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-blue-500', 'bg-slate-700/30');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-blue-500', 'bg-slate-700/30');
+            if (e.dataTransfer.files[0]) {
+                handleFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('请上传图片文件');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewBox.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 帮助模态框
+        const helpBtn = document.getElementById('helpBtn');
+        const helpModal = document.getElementById('helpModal');
+        const closeHelp = document.getElementById('closeHelp');
+        const closeHelp2 = document.getElementById('closeHelp2');
+
+        helpBtn.addEventListener('click', () => helpModal.classList.remove('hidden'));
+        closeHelp.addEventListener('click', () => helpModal.classList.add('hidden'));
+        closeHelp2.addEventListener('click', () => helpModal.classList.add('hidden'));
+        helpModal.addEventListener('click', (e) => {
+            if (e.target === helpModal) helpModal.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
